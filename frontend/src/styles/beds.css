@@ -1,0 +1,161 @@
+/* ==========================================================================
+   MediResource — Visual Bed Management Styles (Phase 06)
+   ========================================================================== */
+
+.beds-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.beds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-4);
+}
+
+.bed-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.bed-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--bed-accent, var(--color-subtle));
+}
+
+.bed-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border-strong);
+}
+
+.bed-card--available {
+  --bed-accent: var(--color-success);
+  --bed-soft: var(--color-success-soft);
+}
+
+.bed-card--occupied {
+  --bed-accent: var(--color-danger);
+  --bed-soft: var(--color-danger-soft);
+}
+
+.bed-card--reserved {
+  --bed-accent: var(--color-warning);
+  --bed-soft: var(--color-warning-soft);
+}
+
+.bed-card--maintenance {
+  --bed-accent: var(--color-subtle);
+  --bed-soft: var(--color-background);
+}
+
+.bed-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bed-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bed-accent);
+  background-color: var(--bed-soft);
+}
+
+.bed-card__number {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-extrabold);
+  color: var(--color-primary);
+  line-height: 1.1;
+}
+
+.bed-card__meta {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.bed-card__patient {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  font-size: var(--text-xs);
+}
+
+.bed-card__patient-name {
+  font-weight: var(--font-semibold);
+  color: var(--color-text-strong);
+}
+
+.bed-card__patient-id {
+  font-family: var(--font-mono);
+  color: var(--color-subtle);
+}
+
+.bed-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.bed-card__btn {
+  flex: 1;
+  height: 32px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.bed-card__btn:hover {
+  background-color: var(--color-background);
+  border-color: var(--color-border-strong);
+}
+
+.bed-card__btn--allocate {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-text-inverse);
+}
+
+.bed-card__btn--allocate:hover {
+  background-color: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+}

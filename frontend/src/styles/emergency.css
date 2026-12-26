@@ -1,0 +1,71 @@
+/* ==========================================================================
+   MediResource — Emergency Department Styles (Phase 05)
+   ========================================================================== */
+
+.ed-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-info-border);
+  background-color: var(--color-info-soft);
+  color: var(--color-info-text);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.ed-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.ed-table-select {
+  height: 34px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+}
+
+.ed-table-select:focus {
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-focus);
+}
+
+.ed-patient-cell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.ed-patient-cell__name {
+  font-weight: var(--font-medium);
+  color: var(--color-text-strong);
+}
+
+.ed-patient-cell__id {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-subtle);
+}
+
+.ed-alerts-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .ed-alerts-strip {
+    grid-template-columns: 1fr;
+  }
+}
